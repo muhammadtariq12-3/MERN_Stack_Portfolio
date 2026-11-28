@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" rx="28" fill="#F5F7F5"/>
+  <path d="M28 28a14 14 0 0 1 14-14h1116a14 14 0 0 1 14 14v49H28V28Z" fill="#fff"/>
+  <path d="M28 76h1144" stroke="#E8ECE9" stroke-width="2"/>
+  <rect x="66" y="34" width="32" height="32" rx="10" fill="#E8F5EB"/>
+  <text x="82" y="56" text-anchor="middle" fill="#23733B" font-family="Arial,sans-serif" font-size="19" font-weight="700">P</text>
+  <text x="110" y="57" fill="#17251C" font-family="Arial,sans-serif" font-size="21" font-weight="700">Product</text>
+  <text x="191" y="57" fill="#31834A" font-family="Arial,sans-serif" font-size="21" font-weight="700">Hub</text>
+  <text x="66" y="133" fill="#39844E" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">INVENTORY WORKSPACE</text>
+  <text x="66" y="181" fill="#18221D" font-family="Arial,sans-serif" font-size="42" font-weight="700">Products</text>
+  <rect x="248" y="151" width="38" height="28" rx="14" fill="#E8F5EB"/>
+  <text x="267" y="170" text-anchor="middle" fill="#28743E" font-family="Arial,sans-serif" font-size="14" font-weight="700">12</text>
+  <text x="66" y="208" fill="#78817A" font-family="Arial,sans-serif" font-size="17">Search, organize, and manage your product list.</text>
+  <rect x="957" y="147" width="177" height="46" rx="10" fill="#267741"/>
+  <text x="1045" y="176" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700">＋  Add product</text>
+  <rect x="66" y="235" width="1068" height="83" rx="14" fill="#fff" stroke="#E7EBE8" stroke-width="2"/>
+  <rect x="83" y="253" width="326" height="46" rx="8" fill="#fff" stroke="#E5EAE6" stroke-width="2"/>
+  <text x="103" y="282" fill="#859087" font-family="Arial,sans-serif" font-size="17">⌕</text>
+  <text x="130" y="281" fill="#8A948C" font-family="Arial,sans-serif" font-size="14">Search products...</text>
+  <rect x="425" y="253" width="126" height="46" rx="8" fill="#fff" stroke="#E5EAE6" stroke-width="2"/>
+  <text x="442" y="281" fill="#68726A" font-family="Arial,sans-serif" font-size="13">Min price</text>
+  <rect x="566" y="253" width="126" height="46" rx="8" fill="#fff" stroke="#E5EAE6" stroke-width="2"/>
+  <text x="583" y="281" fill="#68726A" font-family="Arial,sans-serif" font-size="13">Max price</text>
+  <rect x="707" y="253" width="190" height="46" rx="8" fill="#fff" stroke="#E5EAE6" stroke-width="2"/>
+  <text x="724" y="281" fill="#68726A" font-family="Arial,sans-serif" font-size="13">Featured</text>
+  <rect x="912" y="253" width="205" height="46" rx="8" fill="#1D2921"/>
+  <text x="1014" y="281" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="14" font-weight="700">Apply filters</text>
+  <text x="66" y="361" fill="#59645C" font-family="Arial,sans-serif" font-size="14">□  Select all</text>
+  <rect x="66" y="383" width="252" height="151" rx="13" fill="#fff" stroke="#E7EBE8" stroke-width="2"/>
+  <rect x="85" y="400" width="39" height="39" rx="11" fill="#EFF7F0"/>
+  <text x="104" y="426" text-anchor="middle" fill="#367B48" font-family="Arial,sans-serif" font-size="18" font-weight="700">L</text>
+  <text x="85" y="468" fill="#18221D" font-family="Arial,sans-serif" font-size="17" font-weight="700">Laptop</text>
+  <text x="85" y="492" fill="#758078" font-family="Arial,sans-serif" font-size="13">Lightweight laptop for work and study.</text>
+  <text x="85" y="518" fill="#267741" font-family="Arial,sans-serif" font-size="15" font-weight="700">$45,000</text>
+  <rect x="338" y="383" width="252" height="151" rx="13" fill="#fff" stroke="#E7EBE8" stroke-width="2"/>
+  <rect x="357" y="400" width="39" height="39" rx="11" fill="#EFF7F0"/>
+  <text x="376" y="426" text-anchor="middle" fill="#367B48" font-family="Arial,sans-serif" font-size="18" font-weight="700">M</text>
+  <text x="357" y="468" fill="#18221D" font-family="Arial,sans-serif" font-size="17" font-weight="700">Mobile</text>
+  <text x="357" y="492" fill="#758078" font-family="Arial,sans-serif" font-size="13">A reliable smartphone with a bright display.</text>
+  <text x="357" y="518" fill="#267741" font-family="Arial,sans-serif" font-size="15" font-weight="700">$28,500</text>
+  <rect x="610" y="383" width="252" height="151" rx="13" fill="#fff" stroke="#E7EBE8" stroke-width="2"/>
+  <rect x="629" y="400" width="39" height="39" rx="11" fill="#EFF7F0"/>
+  <text x="648" y="426" text-anchor="middle" fill="#367B48" font-family="Arial,sans-serif" font-size="18" font-weight="700">H</text>
+  <text x="629" y="468" fill="#18221D" font-family="Arial,sans-serif" font-size="17" font-weight="700">Headphones</text>
+  <text x="629" y="492" fill="#758078" font-family="Arial,sans-serif" font-size="13">Comfortable wireless audio for everyday use.</text>
+  <text x="629" y="518" fill="#267741" font-family="Arial,sans-serif" font-size="15" font-weight="700">$4,200</text>
+  <rect x="882" y="383" width="252" height="151" rx="13" fill="#fff" stroke="#E7EBE8" stroke-width="2"/>
+  <rect x="901" y="400" width="39" height="39" rx="11" fill="#EFF7F0"/>
+  <text x="920" y="426" text-anchor="middle" fill="#367B48" font-family="Arial,sans-serif" font-size="18" font-weight="700">K</text>
+  <text x="901" y="468" fill="#18221D" font-family="Arial,sans-serif" font-size="17" font-weight="700">Keyboard</text>
+  <text x="901" y="492" fill="#758078" font-family="Arial,sans-serif" font-size="13">Compact keyboard with responsive keys.</text>
+  <text x="901" y="518" fill="#267741" font-family="Arial,sans-serif" font-size="15" font-weight="700">$2,500</text>
+</svg>
