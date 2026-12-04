@@ -4,7 +4,7 @@ import { site } from "../data/content";
 
 const saved = {};
 let currentKey;
-const titles = { "/": "Home", "/about": "About", "/projects": "Projects", "/certificates": "Certificates", "/resume": "Resume", "/contact": "Contact", "/admin": "Admin" };
+const titles = { "/": "Home", "/about": "About", "/projects": "Projects", "/certificates": "Certificates", "/resume": "Resume", "/contact": "Contact", "/compose": "Compose email", "/admin": "Admin", "/admin/compose": "Admin email composer" };
 
 // Naye page par upar se shuru; Back dabane par pehle wali scroll jagah wapas
 export default function ScrollManager() {

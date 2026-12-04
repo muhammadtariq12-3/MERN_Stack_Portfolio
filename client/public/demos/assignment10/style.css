@@ -7,22 +7,6 @@ body{
     /* font-family: Arial, sans-serif; */
 }
 
-.portfolio-back {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: block;
-    width: 100%;
-    padding: 14px 24px;
-    border-bottom: 1px solid #e1e8e2;
-    background: #fff;
-    color: #23743a;
-    font: 600 14px/1.2 Arial, sans-serif;
-    text-decoration: none;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
-}
-.portfolio-back:hover { background: #f4f8f4; }
-
 /* First and main div */
 .first {
     max-width: 100%;

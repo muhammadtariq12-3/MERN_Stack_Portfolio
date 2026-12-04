@@ -3,22 +3,6 @@
     padding: 0px;
 }
 
-.portfolio-back{
-    position:sticky;
-    top:0;
-    z-index:1000;
-    display:block;
-    width:100%;
-    padding:14px 24px;
-    border-bottom:1px solid #e1e8e8;
-    background:#fff;
-    color:#087e94;
-    font:600 14px/1.2 Arial,sans-serif;
-    text-decoration:none;
-    box-shadow:0 3px 12px rgba(0,0,0,.08);
-}
-.portfolio-back:hover{background:#f4fafa}
-
 /* Header  */
 .header{
     /* background-color: aqua; */

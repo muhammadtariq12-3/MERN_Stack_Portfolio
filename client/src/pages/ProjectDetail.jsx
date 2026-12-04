@@ -32,7 +32,7 @@ export default function ProjectDetail() {
     fetch(p.built).then((r) => (r.ok ? r.json() : null)).then((j) => setBuilt(!!(j && j.ok))).catch(() => setBuilt(false));
   }, [slug]);
 
-  const liveSrc = !p ? "" : p.liveUrl || (p.app ? (built ? p.app : "") : p.demo + p.files.html);
+  const liveSrc = !p ? "" : p.liveUrl || (p.app ? (built ? p.app + "index.html" : "") : p.demo + p.files.html);
 
   const fileFor = (k) => {
     const f = p && p.files[k];
@@ -62,12 +62,14 @@ export default function ProjectDetail() {
     return () => clearTimeout(t);
   }, [slug, loc.hash]);
 
-  if (!p) return (<><PageHead title="Project not found" sub="" /><section className="section container"><Link className="btn" to="/projects">All projects</Link></section></>);
+  if (!p) return (<><PageHead title="Project not found" sub="" backTo="/projects" /><section className="section container"><Link className="btn" to="/projects">All projects</Link></section></>);
 
+  const portfolioLiveUrl = "/projects/" + p.slug + "#live";
   const text = code[path];
   const copy = () => text && copyText(text).then((ok) => { if (ok) { setCopied(true); setTimeout(() => setCopied(false), 1500); } });
   const copyLink = () => copyText(liveSrc ? absUrl(liveSrc) : window.location.href).then((ok) => { if (ok) { setLinkCopied(true); setTimeout(() => setLinkCopied(false), 1800); } });
-  const viewPic = () => window.dispatchEvent(new CustomEvent("lightbox", { detail: { image: p.preview, title: p.title } }));
+  const viewPic = () => window.dispatchEvent(new CustomEvent("lightbox", { detail: { image: p.preview, iframe: liveSrc, title: p.title } }));
+  const scrollToLive = () => document.getElementById("live")?.scrollIntoView({ behavior: "smooth" });
   const prev = site.projects[(idx - 1 + n) % n];
   const next = site.projects[(idx + 1) % n];
 
@@ -83,8 +85,8 @@ export default function ProjectDetail() {
         if (!a) return;
         const h = a.getAttribute("href") || "";
         if (a.hasAttribute("data-portfolio-back")) {
-          ev.preventDefault();
-          doc.defaultView.top.location.assign(new URL(h, doc.baseURI).href);
+          a.target = "_top";
+          return;
         } else if (h.startsWith("#")) {
           ev.preventDefault();
           let el = null;
@@ -97,14 +99,12 @@ export default function ProjectDetail() {
 
   return (
     <>
-      <PageHead title={p.title} sub={p.kind ? "Case study · " + p.kind : "Case study: design, code and live demo"} />
+      <PageHead title={p.title} sub={p.kind ? "Case study · " + p.kind : "Case study: design, code and live demo"} backTo="/projects" />
       <section className="section container pdetail">
         <div className="pmeta">
           <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
           <div className="sbtns">
-            {liveSrc
-              ? <a className="btn" href={liveSrc} target="_blank" rel="noopener noreferrer">Open live demo ↗</a>
-              : <a className="btn" href="#live" onClick={(e) => { e.preventDefault(); document.getElementById("live").scrollIntoView({ behavior: "smooth" }); }}>See live demo ↓</a>}
+            <button type="button" className="btn" onClick={scrollToLive}>See live demo ↓</button>
             <a className="btn ghost" href={p.source} download>Download source (backup)</a>
           </div>
         </div>
@@ -181,11 +181,11 @@ export default function ProjectDetail() {
         </div>
         <div className="backup">
           <h4>Backup options</h4>
-          {liveSrc && <a className="btn sm" href={liveSrc} target="_blank" rel="noopener noreferrer">Open in browser ↗</a>}
-          {liveSrc && <a className="btn sm ghost" href={chromeUrl(liveSrc)} target="_blank" rel="noopener noreferrer" title="Opens the Chrome app on Android and iPhone; on a computer it opens a new tab">Open in Chrome</a>}
+          {liveSrc && <a className="btn sm" href={absUrl(portfolioLiveUrl)}>Open in browser ↗</a>}
+          {liveSrc && <a className="btn sm ghost" href={chromeUrl(portfolioLiveUrl)} title="Opens the Chrome app on Android and iPhone; on a computer it opens in this tab">Open in Chrome</a>}
           <button type="button" className="btn sm ghost" onClick={copyLink}>{linkCopied ? "Link copied ✓" : liveSrc ? "Copy live link" : "Copy page link"}</button>
           <a className="btn sm ghost" href={p.source} download>Download source code (.zip)</a>
-          <button type="button" className="btn sm ghost" onClick={viewPic}>View design picture</button>
+          <button type="button" className="btn sm ghost" onClick={viewPic}>View full project</button>
         </div>
         <p className="hint">Preview blocked or not showing in your browser? Use any backup option above.{slow && !loaded ? " The demo is taking long to load." : ""}</p>
 

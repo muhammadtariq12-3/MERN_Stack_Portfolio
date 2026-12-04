@@ -16,7 +16,10 @@ const ProjectDetail = lazy(() => import("./pages/ProjectDetail.jsx"));
 const Certificates = lazy(() => import("./pages/Certificates.jsx"));
 const Resume = lazy(() => import("./pages/Resume.jsx"));
 const Contact = lazy(() => import("./pages/Contact.jsx"));
+const Compose = lazy(() => import("./pages/Compose.jsx"));
+const AdminCompose = lazy(() => import("./pages/AdminCompose.jsx"));
 const Admin = lazy(() => import("./pages/Admin.jsx"));
+const FooterPage = lazy(() => import("./pages/FooterPage.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 // Page badalte waqt thora sa loading circle, phir page khulta hai
@@ -48,7 +51,12 @@ export default function App() {
           <Route path="/certificates" element={<Certificates />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/compose" element={<Compose />} />
+          <Route path="/admin/compose" element={<AdminCompose />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/status" element={<FooterPage page="status" />} />
+          <Route path="/terms" element={<FooterPage page="terms" />} />
+          <Route path="/pricing" element={<FooterPage page="pricing" />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

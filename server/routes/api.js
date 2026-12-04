@@ -7,6 +7,8 @@ import { Profile, Certificate, Message } from "../models/index.js";
 import {
   notifyOwner,
   notifyClient,
+  mailRecipient,
+  sendMail,
   testMail,
 } from "../utils/mail.js";
 import { notifyOwnerSms, testSms } from "../utils/sms.js";
@@ -19,6 +21,26 @@ const upload = multer({
   }),
   limits: { fileSize: 10 * 1024 * 1024 },
 });
+const contactUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024, files: 5 },
+  fileFilter: (q, file, cb) => {
+    const allowed = ["image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"];
+    if (allowed.includes(file.mimetype)) return cb(null, true);
+    cb(new Error("Only JPG, PNG, GIF, WebP, and PDF attachments are supported."));
+  },
+});
+const parseAttachments = (q, s, next) => {
+  contactUpload.array("attachments", 5)(q, s, (error) => {
+    if (!error) return next();
+    const message = error instanceof multer.MulterError
+      ? error.code === "LIMIT_FILE_SIZE"
+        ? "Attachments must be 5 MB or smaller."
+        : "You can attach up to 5 files."
+      : error.message;
+    s.status(400).json({ error: message });
+  });
+};
 const admin = (q, s, next) =>
   q.headers["x-admin-key"] && q.headers["x-admin-key"] === process.env.ADMIN_KEY
     ? next() : s.status(401).json({ error: "Invalid Admin Key. Please enter the correct key." });
@@ -29,19 +51,25 @@ const r = Router();
 r.get("/profile", async (q, s) => s.json(await getProfile()));
 r.get("/certificates", async (q, s) => s.json(await Certificate.find().sort("-createdAt")));
 
-r.post("/contact", async (q, s) => {
+r.post("/contact", parseAttachments, async (q, s) => {
   try {
-    const name = String((q.body && q.body.name) || "").trim().slice(0, 80);
+    const name = String((q.body && q.body.name) || "Website visitor").trim().slice(0, 80);
     const email = String((q.body && q.body.email) || "").trim().slice(0, 120);
+    const subject = String((q.body && q.body.subject) || "").replace(/[\r\n]+/g, " ").trim().slice(0, 200);
     const message = String((q.body && q.body.message) || "").trim().slice(0, 4000);
-    if (!name || !email || !message) return s.status(400).json({ error: "All fields are required." });
+    if (!email || !message) return s.status(400).json({ error: "Email and message are required." });
     if (!/\S+@\S+\.\S+/.test(email)) return s.status(400).json({ error: "Please enter a valid email address." });
+    const attachments = (q.files || []).map((file) => ({
+      filename: path.basename(file.originalname).replace(/[\r\n"]/g, "_"),
+      content: file.buffer,
+      contentType: file.mimetype,
+    }));
 
     await Message.create({ name, email, message });
 
     // Dono emails (aap ko details + client ko confirmation); ek fail ho to dusri phir bhi jati hai
     const [owner, client] = await Promise.allSettled([
-      notifyOwner({ name, email, message }),
+      notifyOwner({ name, email, message, subject, attachments }),
       notifyClient({ name, email, message }),
     ]);
     if (owner.status === "rejected") console.error("Owner email failed:", owner.reason && owner.reason.message);
@@ -56,7 +84,34 @@ r.post("/contact", async (q, s) => {
   }
 });
 
+r.get("/contact/mailbox", (q, s) => s.json({ to: mailRecipient() || "" }));
+
 r.get("/admin/check", admin, (q, s) => s.json({ ok: true }));
+r.get("/admin/mailbox", admin, (q, s) => {
+  const from = String(process.env.SMTP_USER || "").trim();
+  if (!from) return s.status(503).json({ error: "SMTP_USER is not configured on the server." });
+  s.json({ from });
+});
+r.post("/admin/compose", admin, parseAttachments, async (q, s) => {
+  const to = String((q.body && q.body.to) || "").trim().slice(0, 254);
+  const subject = String((q.body && q.body.subject) || "").replace(/[\r\n]+/g, " ").trim().slice(0, 200);
+  const text = String((q.body && q.body.body) || "").trim().slice(0, 10000);
+  if (!to || !subject || !text) return s.status(400).json({ error: "To, subject, and message are required." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return s.status(400).json({ error: "Please enter a valid recipient email address." });
+  const attachments = (q.files || []).map((file) => ({
+    filename: path.basename(file.originalname).replace(/[\r\n"]/g, "_"),
+    content: file.buffer,
+    contentType: file.mimetype,
+  }));
+
+  try {
+    await sendMail({ to, subject, text, attachments, fromName: process.env.OWNER_NAME || "Portfolio" });
+    s.json({ ok: true });
+  } catch (e) {
+    console.error("Compose email failed:", e.message);
+    s.status(500).json({ error: e.message });
+  }
+});
 r.get("/admin/test-email", admin, async (q, s) => {
   try { await testMail(); s.json({ ok: true, message: "Test email bhej diya gaya: " + (process.env.MAIL_TO || process.env.SMTP_USER) }); }
   catch (e) { s.status(500).json({ error: e.message }); }

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import SmartImg from "./SmartImg.jsx";
 import CountUp from "./CountUp.jsx";
-import { site, liveLink } from "../data/content";
+import { site } from "../data/content";
 
 export const Stats = () => (
   <div className="stats">{site.stats.map(([n, l]) => <div key={l}><b><CountUp value={n} /></b><span>{l}</span></div>)}</div>
@@ -25,11 +25,7 @@ export const projectSlides = (list) =>
           <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
           <div className="sbtns">
             <Link className="btn" to={"/projects/" + p.slug}>Code &amp; Details</Link>
-            {p.liveUrl || !p.app ? (
-              <a className="btn ghost" href={liveLink(p)} target="_blank" rel="noopener noreferrer">Live Demo</a>
-            ) : (
-              <Link className="btn ghost" to={"/projects/" + p.slug + "#live"}>Live Demo</Link>
-            )}
+            <Link className="btn ghost" to={"/projects/" + p.slug + "#live"}>Live Demo</Link>
           </div>
         </div>
       </div>

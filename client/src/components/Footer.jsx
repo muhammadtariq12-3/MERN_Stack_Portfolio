@@ -5,6 +5,19 @@ import SocialIcons from "./SocialIcons.jsx";
 import { emailComposeUrl, site } from "../data/content";
 
 const links = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/certificates", "Certificates"], ["/resume", "Resume"], ["/contact", "Contact"]];
+const developers = [
+  ["/projects", "Documentation"],
+  ["/projects/zarkhaiz-pakistan", "Authentication"],
+  ["/projects/zarkhaiz-pakistan", "API Reference"],
+  ["/contact", "Support"],
+  ["/projects/zarkhaiz-pakistan", "Open Source"],
+];
+const resources = [
+  ["/projects/zarkhaiz-pakistan", "Authentication"],
+  ["/status", "System Status"],
+  ["/terms", "Terms of Service"],
+  ["/pricing", "Pricing"],
+];
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
@@ -48,6 +61,14 @@ export default function Footer() {
           <div>
             <h4>Follow</h4>
             <SocialIcons />
+          </div>
+          <div>
+            <h4>Developers</h4>
+            <div className="flinks">{developers.map(([to, label]) => <Link key={label} to={to}>{label}</Link>)}</div>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <div className="flinks">{resources.map(([to, label]) => <Link key={label} to={to}>{label}</Link>)}</div>
           </div>
         </div>
 

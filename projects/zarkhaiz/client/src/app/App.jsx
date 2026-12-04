@@ -114,6 +114,7 @@ export default function App() {
         {/* Public Routes         */}
         {/* ===================== */}
 
+        <Route path="/index.html" element={<Navigate to="/" replace />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/products" element={<ProductsPages />} />
         <Route path="/products/product/:id" element={<ProductsPages />} />

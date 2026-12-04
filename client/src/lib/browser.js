@@ -2,7 +2,7 @@
 const ua = () => (typeof navigator === "undefined" ? "" : navigator.userAgent);
 export const absUrl = (u) => (typeof location === "undefined" ? u : new URL(u, location.origin).href);
 
-// Android: Chrome app intent, iPhone: googlechrome://, Computer: current browser ka naya tab
+// Android: Chrome app intent, iPhone: googlechrome://, Computer: current browser tab
 export function chromeUrl(u) {
   const abs = absUrl(u);
   if (/Android/i.test(ua())) return "intent://" + abs.replace(/^https?:\/\//, "") + "#Intent;scheme=" + (abs.startsWith("https") ? "https" : "http") + ";package=com.android.chrome;end";
