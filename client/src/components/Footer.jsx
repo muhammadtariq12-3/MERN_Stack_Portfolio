@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import SocialIcons from "./SocialIcons.jsx";
 import { emailComposeUrl, site } from "../data/content";
+import ClockLogo from "./ClockLogo.jsx";
 
 const links = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/certificates", "Certificates"], ["/resume", "Resume"], ["/contact", "Contact"]];
 const developers = [
@@ -40,7 +41,7 @@ export default function Footer() {
 
         <div className="fcols">
           <div>
-            <Link to="/" className="brand"><span className="mono">{site.initials}</span><b>{site.name}</b></Link>
+            <Link to="/" className="brand" aria-label={site.name + " home"}><ClockLogo /><b>{site.name}</b></Link>
             <p className="fblurb">{site.title} building fast, responsive and user-friendly web applications.</p>
             {site.available && <span className="badge"><i className="pulse" /> Available for work</span>}
           </div>

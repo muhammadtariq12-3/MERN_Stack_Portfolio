@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { site } from "../data/content";
 import { useMode } from "../lib/theme";
+import ClockLogo from "./ClockLogo.jsx";
+import ProjectBrand from "./ProjectBrand.jsx";
 
 const I = {
   home: <><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></>,
@@ -60,8 +62,9 @@ export default function Navbar() {
   return (
     <div className="nav-wrap">
       <div className="progress" style={{ width: pct + "%" }} />
-      <nav className="nav container" ref={ref} aria-label="Main" onKeyDown={onKey}>
-        <Link to="/" className="brand"><span className="mono">{site.initials}</span><b>{site.name}</b></Link>
+      {open && <button type="button" className="menu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />}
+      <nav className={"nav container" + (open ? " menu-open" : "")} ref={ref} aria-label="Main" onKeyDown={onKey}>
+        <Link to="/" className="brand" aria-label={site.name + " home"}><ClockLogo /><b>{site.name}</b></Link>
         <div className="nav-right">
           <Link className="btn sm hide-sm" to="/contact">Hire me</Link>
           <button ref={btn} type="button" className={"menu-btn" + (open ? " open" : "")} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -82,11 +85,13 @@ export default function Navbar() {
           <aside className="mm-side">
             <Link to={"/projects/" + featured.slug} className="mm-feature" tabIndex={open ? 0 : -1}>
               <img src={featured.preview} alt="" loading="lazy" />
+              <ProjectBrand />
               <div><small>Featured project</small><b>{featured.title}</b><span>{featured.kind || "Case study"} →</span></div>
             </Link>
             <div className="mm-actions">
               <Link className="btn sm" to="/contact" tabIndex={open ? 0 : -1}>Hire me</Link>
               <a className="btn sm ghost" href={site.cv} download tabIndex={open ? 0 : -1}>Download CV</a>
+              <button type="button" className="btn sm ghost" tabIndex={open ? 0 : -1} onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</button>
             </div>
             <div className="mm-foot">
               <div className="seg3" role="group" aria-label="Theme">

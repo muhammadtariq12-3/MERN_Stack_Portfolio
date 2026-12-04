@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SmartImg from "./SmartImg.jsx";
 import CountUp from "./CountUp.jsx";
+import ProjectBrand from "./ProjectBrand.jsx";
 import { site } from "../data/content";
 
 export const Stats = () => (
@@ -15,9 +16,12 @@ export const projectSlides = (list) =>
     key: p.slug,
     node: (
       <div className="sitem">
-        <Link to={"/projects/" + p.slug} className="smedia proj" aria-label={p.title}>
-          <SmartImg src={p.preview} alt={p.title} />
-        </Link>
+        <div className="project-showcase">
+          <Link to={"/projects/" + p.slug} className="smedia proj" aria-label={p.title}>
+            <SmartImg src={p.preview} alt={p.title} />
+          </Link>
+          <ProjectBrand />
+        </div>
         <div className="stext">
           <span className="kicker">{p.kind ? "Project · " + p.kind : "Project"}</span>
           <h3>{p.title}</h3>

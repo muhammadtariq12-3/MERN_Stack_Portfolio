@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import PageHead from "../components/PageHead.jsx";
 import SmartImg from "../components/SmartImg.jsx";
+import ProjectBrand from "../components/ProjectBrand.jsx";
 import { site } from "../data/content";
 import { absUrl, chromeUrl, copyText } from "../lib/browser";
 
@@ -109,7 +110,10 @@ export default function ProjectDetail() {
           </div>
         </div>
         <p className="lead">{p.desc}</p>
-        <SmartImg className="pshot" src={p.preview} alt={p.title + " design"} />
+        <div className="project-detail-showcase">
+          <SmartImg className="pshot" src={p.preview} alt={p.title + " design"} />
+          <ProjectBrand />
+        </div>
         <p className="hint center">Scroll inside the picture to see the full design.</p>
 
         {p.facts && <div className="facts">{p.facts.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}</div>}

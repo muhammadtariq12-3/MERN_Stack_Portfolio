@@ -3,7 +3,7 @@ import certQalam from "../certificate/degree.jpeg";
 import certCodev from "../certificate/certifcate2.jpeg";
 // Yahan apni asli maloomat likhein
 export const site = {
-  initials: "MT",
+  initials: "TK",
   available: true,
   cv: "/Muhammad-Tariq-Resume.pdf",
   whatsappNumber: "923213986089",
