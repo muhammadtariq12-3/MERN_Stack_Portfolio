@@ -91,7 +91,6 @@ export default function Navbar() {
             <div className="mm-actions">
               <Link className="btn sm" to="/contact" tabIndex={open ? 0 : -1}>Hire me</Link>
               <a className="btn sm ghost" href={site.cv} download tabIndex={open ? 0 : -1}>Download CV</a>
-              <button type="button" className="btn sm ghost" tabIndex={open ? 0 : -1} onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</button>
             </div>
             <div className="mm-foot">
               <div className="seg3" role="group" aria-label="Theme">

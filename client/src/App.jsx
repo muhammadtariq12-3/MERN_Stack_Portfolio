@@ -1,12 +1,11 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
 import DndToggle from "./components/DndToggle.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Lightbox from "./components/Lightbox.jsx";
 import PageLoader from "./components/PageLoader.jsx";
-import BackToTop from "./components/BackToTop.jsx";
 
 // Har page alag load hota hai; slow internet par loading circle dikhta hai
 const Home = lazy(() => import("./pages/Home.jsx"));
@@ -22,26 +21,11 @@ const Admin = lazy(() => import("./pages/Admin.jsx"));
 const FooterPage = lazy(() => import("./pages/FooterPage.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
-// Page badalte waqt thora sa loading circle, phir page khulta hai
-function RouteLoader() {
-  const loc = useLocation();
-  const first = useRef(true);
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    if (first.current) { first.current = false; return; }
-    setOn(true);
-    const t = setTimeout(() => setOn(false), 450);
-    return () => clearTimeout(t);
-  }, [loc.key]);
-  return on ? <div className="routeload"><span className="spinner big" aria-label="Loading" /></div> : null;
-}
-
 export default function App() {
   return (
     <>
       <ScrollManager />
       <Navbar />
-      <RouteLoader />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -63,7 +47,6 @@ export default function App() {
       <Footer />
       <DndToggle />
       <Lightbox />
-      <BackToTop />
     </>
   );
 }

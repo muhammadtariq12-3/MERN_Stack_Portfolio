@@ -75,7 +75,6 @@ export default function Footer() {
 
         <div className="fbottom">
           <span>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</span>
-          <button type="button" className="linkbtn" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top ↑</button>
         </div>
       </div>
     </footer>
