@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
+import { site } from "../data/content";
 
 const emptyDraft = { from: "", subject: "", message: "" };
 const maxAttachments = 5;
@@ -19,10 +20,13 @@ export default function Compose() {
     let active = true;
     api("/api/contact/mailbox")
       .then(({ to: recipient }) => {
-        if (active) setTo(recipient);
+        if (active) setTo(recipient || site.email);
       })
       .catch((error) => {
-        if (active) setStatus({ type: "fail", text: error.message || "Could not load the email recipient." });
+        if (active) {
+          setTo(site.email);
+          setStatus({ type: "fail", text: error.message || "Using the portfolio email address." });
+        }
       })
       .finally(() => {
         if (active) setMailboxLoading(false);

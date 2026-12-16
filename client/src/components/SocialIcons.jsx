@@ -14,7 +14,7 @@ export default function SocialIcons({ className = "social" }) {
       {icons.map(([n, href, svg]) => {
         const icon = <svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg>;
         return n === "Email" ? (
-          <Link key={n} to="/compose" aria-label="Compose an email" title="Compose an email">{icon}</Link>
+          <Link key={n} to="/compose" aria-label={`Email ${site.email}`} title={`Email ${site.email}`}>{icon}</Link>
         ) : (
           <a key={n} href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} aria-label={n} title={n}>{icon}</a>
         );

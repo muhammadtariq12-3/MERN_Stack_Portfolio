@@ -85,6 +85,7 @@ export async function notifyOwner({
   email,
   message,
   subject,
+  attachments,
 }) {
   return sendMail({
     to: config().to,
@@ -94,6 +95,7 @@ export async function notifyOwner({
       address: email,
     },
     subject: subject || `New Portfolio Message from ${name}`,
+    attachments,
     text: `
 New Portfolio Contact
 

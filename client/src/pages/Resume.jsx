@@ -3,7 +3,7 @@ import PageHead from "../components/PageHead.jsx";
 import SmartImg from "../components/SmartImg.jsx";
 import { site } from "../data/content.js";
 
-// Resume ki picture(s): src/images/resume-1.jpg, resume-2.jpg ...
+// Resume ki pictures: src/images/resume-1.jpg aur resume-2.jpg
 const found = import.meta.glob("../images/resume-*.jpg", { eager: true, import: "default" });
 const bundled = Object.keys(found).sort().map((k) => found[k]);
 
