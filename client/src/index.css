@@ -6,8 +6,9 @@ html.bw{--bg:#fff;--bg2:#f1f1f1;--card:#fafafa;--solid:#fff;--line:rgba(0,0,0,.1
 html.bw img{filter:grayscale(1)}html.bw .lb img,html.bw .home-portrait-frame img,html.bw .smedia img,html.bw .pshot img{filter:none}
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;transition:background .4s,color .4s}
+html{width:100%;max-width:100%;overflow-x:hidden;scrollbar-width:none;scroll-behavior:smooth}
+html::-webkit-scrollbar{display:none}
+body{width:100%;max-width:100%;background:var(--bg);color:var(--fg);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;overscroll-behavior-y:contain;transition:background .4s,color .4s}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(700px 420px at 85% -5%,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%),radial-gradient(600px 400px at -5% 35%,color-mix(in srgb,var(--b) 16%,transparent),transparent 70%)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 html.bw body::before{opacity:0}
@@ -162,7 +163,7 @@ label.btn{margin:0}
 .welcome-loader::before{content:"";position:absolute;width:min(72vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--b) 16%,transparent),transparent 68%);filter:blur(18px);z-index:-1}
 .welcome-content{position:relative;z-index:2;width:min(100%,620px);text-align:center}
 .welcome-kicker{display:block;margin-bottom:18px;color:var(--b);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.welcome-content h1{font-size:clamp(2.6rem,8vw,5.6rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome-content h1{font-size:clamp(2.6rem,8vw,5.6rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
 .welcome-content p{margin-top:18px;color:var(--muted);font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}
 .welcome-content .welcome-role{margin-top:10px;color:var(--b);font-size:clamp(1rem,2.5vw,1.25rem);font-weight:600;letter-spacing:.12em}
 .welcome-line{width:min(100%,420px);height:3px;margin:26px auto 0;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--muted) 22%,transparent)}
@@ -334,27 +335,10 @@ label.btn{margin:0}
 .footer-page-action{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 
 /* ===== Floating buttons ===== */
-.dnd{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateZ(0);z-index:35;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--fg);display:grid;place-items:center;cursor:pointer;box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);will-change:transform;isolation:isolate}
+.dnd{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));margin-left:-24px;z-index:70;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--fg);display:grid;place-items:center;cursor:pointer;box-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .dnd svg{fill:currentColor}
 .dnd.on{background:#111;color:#fff}
 .dnd .sun-icon{fill:none;color:var(--b)}
-@media(max-width:900px) and (pointer:coarse){
-  .dnd{
-    position:fixed!important;
-    left:50vw!important;
-    right:auto!important;
-    bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
-    transform:translateX(-50%) translateZ(0)!important;
-    z-index:70!important;
-    width:clamp(42px,11vw,48px)!important;
-    height:clamp(42px,11vw,48px)!important;
-    max-width:48px;
-    max-height:48px;
-    visibility:visible!important;
-    opacity:1!important;
-    pointer-events:auto!important;
-  }
-}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:80;display:grid;place-items:center;padding:20px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
 .lb-frame{width:min(1200px,100%);height:min(90vh,900px);border:0;border-radius:10px;background:#fff}
@@ -406,7 +390,7 @@ label.btn{margin:0}
   .menu-backdrop{display:block;position:fixed;inset:0;z-index:45;border:0;background:rgba(0,0,0,.56)}
   .nav.menu-open{backdrop-filter:none}
   .menu-btn.open{position:relative;z-index:51}
-  .mm{position:fixed;inset:0 0 0 auto;width:min(52vw,440px);min-width:min(220px,100vw);height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;grid-template-columns:1fr;align-content:start;gap:6px;padding:18px 10px 24px;border-radius:20px 0 0 20px;opacity:1;transform:translateX(100%);transition:transform .28s ease,visibility .28s;z-index:50}
+  .mm{position:fixed;inset:0 0 0 auto;width:min(52vw,440px);min-width:min(220px,100vw);height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;grid-template-columns:1fr;align-content:start;gap:6px;padding:18px 10px 24px;border-radius:20px 0 0 20px;opacity:1;transform:translateX(100%);transition:transform .28s ease,visibility .28s;z-index:50;overflow-x:hidden;contain:layout paint}
   .mm.open{visibility:visible;transform:translateX(0);transition:transform .28s ease}
   .mm-links{padding:8px 4px 4px}
   .mm-item{gap:9px;padding:10px 8px}
@@ -468,6 +452,10 @@ label.btn{margin:0}
   .compose-body{width:calc(100% - 32px);min-height:220px;margin-inline:16px}
   .compose-tools{margin-inline:16px}
   .compose-reply-hint,.compose-status{padding-inline:16px}
+  .welcome-content h1{font-size:clamp(1.75rem,11vw,2.6rem);line-height:1.08}
+  .welcome-kicker{font-size:.65rem}
+  .welcome-content p{font-size:.72rem;overflow-wrap:anywhere}
+  .welcome-content .welcome-role{font-size:.9rem}
 }
 @media(max-width:380px){
   .mm{width:min(72vw,280px);min-width:0}
