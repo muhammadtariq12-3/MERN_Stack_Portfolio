@@ -16,7 +16,13 @@ app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api", api);
 
-// Production: React build serve karo (npm run build ke baad)
+const clientDist = path.join(__dirname, "../client/dist");
+app.use(express.static(clientDist));
+app.get("*", (q, s, next) => {
+  if (q.path.startsWith("/api/")) return next();
+  s.sendFile(path.join(clientDist, "index.html"));
+});
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {

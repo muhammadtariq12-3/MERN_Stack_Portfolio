@@ -51,18 +51,7 @@ label.btn{margin:0}
 .nav{position:relative;display:flex;align-items:center;justify-content:space-between;min-width:0;padding:9px 10px 9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand b{font-family:"Space Grotesk",Inter,sans-serif;font-size:1.02rem}
-.clock-logo{width:42px;height:42px;flex:none;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--a) 30%,transparent))}
-.clock-logo-face{fill:var(--solid)}
-.clock-logo-ring{fill:none;stroke:var(--a);stroke-width:1.6}
-.clock-logo-mark{stroke:var(--muted);stroke-width:1;stroke-linecap:round;opacity:.65}
-.clock-logo-mark.major{stroke:var(--b);stroke-width:1.5;opacity:.95}
-.clock-logo-hand{stroke-linecap:round}
-.clock-logo-hand.hour{stroke:var(--fg);stroke-width:1.8}
-.clock-logo-hand.minute{stroke:var(--b);stroke-width:1.5}
-.clock-logo-hand.second{stroke:#22c55e;stroke-width:.8;opacity:.8}
-.clock-logo-letters{fill:var(--fg);font-family:"Space Grotesk",Inter,sans-serif;font-size:10px;font-weight:700;letter-spacing:-.8px;paint-order:stroke;stroke:var(--solid);stroke-width:2px}
-.clock-logo-hub{fill:var(--b)}
-.clock-logo-status{fill:#22c55e;stroke:var(--solid);stroke-width:1.5}
+.clock-logo{width:34px;height:34px;flex:none;border-radius:8px;background:#000;object-fit:contain;object-position:center;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--a) 30%,transparent))}
 .project-showcase{min-width:0}
 .project-brand{display:flex;flex-direction:column;align-items:center;gap:2px;width:42px;margin:10px 0 0 auto;color:var(--muted);font-family:"Space Grotesk",Inter,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.1em;line-height:1}
 .project-brand img{display:block;width:25px;height:25px}

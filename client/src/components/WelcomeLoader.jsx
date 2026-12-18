@@ -52,10 +52,10 @@ export default function WelcomeLoader({ onComplete }) {
   return (
     <div className={"welcome-loader" + (celebrating ? " celebrating" : "")} role="status" aria-label={"Loading " + site.name + " portfolio"}>
       <div className="welcome-content">
-        <span className="welcome-kicker">Welcome to my portfolio</span>
+        <span className="welcome-kicker"></span>
         <h1>{site.name}</h1>
         <p className="welcome-role">Software Engineer</p>
-        <p>Loading portfolio...</p>
+        <p>Loading...</p>
         <div className="welcome-line" aria-hidden="true">
           <span onAnimationEnd={(event) => {
             if (event.animationName === "portfolio-load") startCelebration();
