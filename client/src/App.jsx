@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
@@ -6,7 +6,6 @@ import DndToggle from "./components/DndToggle.jsx";
 import ScrollManager from "./components/ScrollManager.jsx";
 import Lightbox from "./components/Lightbox.jsx";
 import PageLoader from "./components/PageLoader.jsx";
-import WelcomeLoader from "./components/WelcomeLoader.jsx";
 
 // Har page alag load hota hai; slow internet par loading circle dikhta hai
 const Home = lazy(() => import("./pages/Home.jsx"));
@@ -23,16 +22,13 @@ const FooterPage = lazy(() => import("./pages/FooterPage.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 export default function App() {
-  const [showWelcome, setShowWelcome] = useState(() => window.location.pathname === "/");
-
   return (
     <>
-      {showWelcome && <WelcomeLoader onComplete={() => setShowWelcome(false)} />}
       <ScrollManager />
       <Navbar />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home animateIntro />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />

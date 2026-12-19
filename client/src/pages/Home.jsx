@@ -11,12 +11,12 @@ import { site } from "../data/content";
 import profileImg from "../images/tariq.jpeg";
 import resumeThumb from "../images/resume-1.jpg";
 
-export default function Home() {
+export default function Home({ animateIntro = false }) {
   const [profile] = useFetchState("/api/profile", {});
   const [certs, certsLoading] = useFetchState("/api/certificates", []);
   return (
     <>
-      <Hero />
+      <Hero animateIntro={animateIntro} />
       <HeroPortrait photo={profile.photo} />
       <section className="section container home-about">
         <Reveal><SectionHead eyebrow="About me" title="Building the web, end to end" to="/about" link="More about me" /></Reveal>

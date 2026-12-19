@@ -22,6 +22,23 @@ const confetti = Array.from({ length: 42 }, (_, i) => ({
   drift: ((i % 7) - 3) * 24,
 }));
 
+function AnimatedWords({ text, delay = 0 }) {
+  return (
+    <span className="welcome-word-list" aria-label={text}>
+      {text.split(/\s+/).map((word, index) => (
+        <span
+          key={index}
+          className="welcome-word"
+          aria-hidden="true"
+          style={{ animationDelay: `${delay + index * 0.12}s` }}
+        >
+          {word}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function WelcomeLoader({ onComplete }) {
   const [celebrating, setCelebrating] = useState(false);
   const completeTimer = useRef(null);
@@ -52,10 +69,13 @@ export default function WelcomeLoader({ onComplete }) {
   return (
     <div className={"welcome-loader" + (celebrating ? " celebrating" : "")} role="status" aria-label={"Loading " + site.name + " portfolio"}>
       <div className="welcome-content">
-        <span className="welcome-kicker"></span>
-        <h1>{site.name}</h1>
-        <p className="welcome-role">Software Engineer</p>
-        <p>Loading...</p>
+        <h1 aria-label="Muhammad Tariq">
+          <AnimatedWords text="Muhammad Tariq" delay={1.08} />
+        </h1>
+        <p className="welcome-role">
+          <AnimatedWords text="Software Engineer" delay={1.08} />
+        </p>
+        <p><AnimatedWords text="Loading..." delay={1.8} /></p>
         <div className="welcome-line" aria-hidden="true">
           <span onAnimationEnd={(event) => {
             if (event.animationName === "portfolio-load") startCelebration();

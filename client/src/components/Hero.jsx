@@ -5,12 +5,12 @@ import SocialIcons from "./SocialIcons.jsx";
 import { site } from "../data/content";
 import profileImg from "../images/tariq.jpeg";
 
-export default function Hero() {
+export default function Hero({ animateIntro = false }) {
   return (
     <section className="hero container">
       <div className="hero-text">
         {site.available && <span className="badge"><i className="pulse" /> Available for work</span>}
-        <Intro />
+        <Intro animate={animateIntro} />
         <p className="bio">
           I am a Full Stack Developer with hands-on experience building scalable, responsive, and high-performance web
           applications using the MERN stack. Proficient in React.js, Node.js, Express.js, MongoDB, JavaScript, REST APIs,
