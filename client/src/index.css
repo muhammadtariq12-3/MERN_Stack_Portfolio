@@ -76,8 +76,8 @@ label.btn{margin:0}
 .hero-text{max-width:850px}
 .hero-text .badge{margin-bottom:20px}
 .intro{font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1.2;margin-bottom:18px}
-.intro .w{display:inline-block;margin-right:.28em;opacity:0;transform:translateY(16px)}
-.intro.animate .w{animation:intro-word-in .55s ease-out forwards}
+.intro .w{display:inline-block;margin-right:.28em;opacity:1;transform:none}
+.intro.animate .w{opacity:0;transform:translateY(16px);animation:intro-word-in .35s ease-out forwards}
 @keyframes intro-word-in{to{opacity:1;transform:none}}
 .intro .nm{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro .role{color:var(--b)}
